@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你的姓名 · 简历</title>
+<meta name="description" content="你的姓名 — 你的职位。个人简历。">
+<meta name="theme-color" content="#0e1116">
+<meta property="og:title" content="你的姓名 · 简历">
+<meta property="og:description" content="你的姓名 — 你的职位">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236ea8fe'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%230e1116'%3EY%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0e1116;--card:#161b22;--line:#232b36;
+  --fg:#e6edf3;--muted:#8b949e;--accent:#6ea8fe;
+  --c1:#6ea8fe;--c2:#4fd1c5;--c3:#f6c177;--c4:#c792ea;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background-image:radial-gradient(900px 500px at 15% -10%,#1b2740 0,transparent 60%);
+  background-repeat:no-repeat;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+.toolbar{max-width:1080px;margin:0 auto;padding:18px 24px 0;display:flex;justify-content:flex-end}
+.btn{font:inherit;font-size:14px;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;color:#0e1116;background:var(--accent);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(110,168,254,.25)}
+.page{max-width:1080px;margin:0 auto 48px;padding:20px 24px 24px;display:grid;grid-template-columns:300px 1fr;gap:32px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;align-self:start;position:sticky;top:20px}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;color:#0e1116;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.name{margin:16px 0 0;font-size:24px;letter-spacing:.5px}
+.name-en{margin:2px 0 0;color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.role{margin:8px 0 0;color:var(--accent);font-size:14px}
+.contact{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13.5px}
+.contact li{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.contact .k{color:var(--muted)}
+.contact span,.contact a{overflow-wrap:anywhere}
+.side-title{margin:22px 0 10px;font-size:12px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.skill-group{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+.tags{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.t1{color:var(--c1)}.t2{color:var(--c2)}.t3{color:var(--c3)}.t4{color:var(--c4)}
+.lang-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.lang-list li{display:flex;justify-content:space-between;gap:8px}
+.lvl{color:var(--muted)}
+.main{min-width:0}
+.block{margin-bottom:34px}
+.title{margin:0 0 16px;font-size:17px;display:flex;align-items:center;gap:10px}
+.title::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+.summary{margin:0;color:#c9d1d9}
+.job{position:relative;padding:0 0 4px 18px;border-left:2px solid var(--line);margin-bottom:22px}
+.job::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.job header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.job h3{margin:0;font-size:15.5px}
+.job time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.job-role{margin:2px 0 8px;color:var(--c2);font-size:13.5px}
+.bullets{margin:0;padding-left:18px;color:#c9d1d9}
+.bullets li{margin-bottom:4px}
+.bullets strong{color:var(--fg)}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr;gap:20px;padding:12px 16px 16px}
+  .side{position:static}
+  .toolbar{padding:12px 16px 0}
+  .job header{flex-direction:column;gap:0}
+}
+@media (max-width:420px){
+  body{font-size:14px}
+  .page{padding:8px}
+  .side{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn{transition:none}
+  .btn:hover{transform:none}
+}
+@media print{
+  @page{margin:12mm}
+  :root{
+    --bg:#fff;--card:#fff;--line:#d0d7de;--fg:#111;
+    --muted:#555;--accent:#0b57d0;
+    --c1:#0b57d0;--c2:#0f766e;--c3:#8a5a00;--c4:#6f42c1;
+  }
+  body{background:#fff;color:#111;background-image:none;font-size:11.5pt}
+  .toolbar{display:none}
+  .page{display:block;max-width:none;margin:0;padding:0}
+  .side{position:static;border:0;border-bottom:2px solid #111;border-radius:0;padding:0 0 14px;margin-bottom:18px}
+  .avatar{background:#eee;color:#111;border:1px solid #111}
+  .summary,.bullets{color:#222}
+  .job::before{box-shadow:0 0 0 3px #fff}
+  .block,.job{break-inside:avoid}
+  a{color:#0b57d0}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-print" id="printBtn" type="button">打印 / 保存 PDF</button>
+</div>
+
+<div class="page">
+  <!-- ========== 左侧信息栏 ========== -->
+  <aside class="side">
+    <div class="avatar" aria-hidden="true">Y</div>
+    <h1 class="name">你的姓名</h1>
+    <p class="name-en">Your Name</p>
+    <p class="role">你的职位 · 例如 全栈工程师</p>
+
+    <ul class="contact">
+      <li><span class="k">邮箱</span><a href="mailto:you@example.com">you@example.com</a></li>
+      <li><span class="k">电话</span><a href="tel:+8613800000000">+86 138 0000 0000</a></li>
+      <li><span class="k">城市</span><span>上海</span></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname</a></li>
+      <li><span class="k">博客</span><a href="https://example.com" target="_blank" rel="noopener">example.com</a></li>
+    </ul>
+
+    <h2 class="side-title">技能</h2>
+    <div class="skills">
+      <p class="skill-group">语言</p>
+      <ul class="tags">
+        <li class="tag t1">TypeScript</li>
+        <li class="tag t2">Python</li>
+        <li class="tag t3">Go</li>
+        <li class="tag t4">SQL</li>
+      </ul>
+      <p class="skill-group">框架 / 平台</p>
+      <ul class="tags">
+        <li class="tag t2">React</li>
+        <li class="tag t1">Node.js</li>
+        <li class="tag t4">PostgreSQL</li>
+        <li class="tag t3">Docker</li>
+        <li class="tag t2">Cloudflare</li>
+      </ul>
+      <p class="skill-group">工具</p>
+      <ul class="tags">
+        <li class="tag t3">Git</li>
+        <li class="tag t1">Linux</li>
+        <li class="tag t4">CI/CD</li>
+      </ul>
+    </div>
+
+    <h2 class="side-title">语言能力</h2>
+    <ul class="lang-list">
+      <li><span>中文</span><span class="lvl">母语</span></li>
+      <li><span>英语</span><span class="lvl">CET-6 · 可读写技术文档</span></li>
+    </ul>
+  </aside>
+
+  <!-- ========== 右侧主内容 ========== -->
+  <main class="main">
+    <section class="block">
+      <h2 class="title">个人简介</h2>
+      <p class="summary">用 2–3 句话概括你的经验年限、技术方向与最拿得出手的成果。例如：5 年 Web 全栈开发经验，主导过日均百万请求的 API 网关重构，擅长把模糊需求拆成可交付的工程方案。</p>
+    </section>
+
+    <section class="block">
+      <h2 class="title">工作经历</h2>
+
+      <article class="job">
+        <header>
+          <h3>公司名称 A</h3>
+          <time>2023.06 – 至今</time>
+        </header>
+        <p class="job-role">高级工程师 · 团队名称</p>
+        <ul class="bullets">
+          <li>负责 <strong>核心业务模块</strong>，用具体数字描述规模（如 3 人小组、10 万 DAU）。</li>
+          <li>主导 <strong>某次重构 / 迁移</strong>，说明做法与结果（如接口耗时从 800ms 降到 120ms）。</li>
+          <li>推动 <strong>某项流程改进</strong>，量化收益（如发布频率从每月 1 次到每周 2 次）。</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <header>
+          <h3>公司名称 B</h3>
+          <time>2020.07 – 2023.05</time>
+        </header>
+        <p class="job-role">工程师 · 团队名称</p>
+        <ul class="bullets">
+          <li>搭建 <strong>某项基础设施</strong>，说明技术栈与覆盖范围。</li>
+          <li>参与 <strong>某产品线</strong>从 0 到 1，负责其中哪些部分。</li>
+          <li>获得的认可：晋升、绩效、团队奖项等。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="block">
+      <h2 class="title">项目经历</h2>
+      <article class="job">
+        <header>
+          <h3>项目名称</h3>
+          <time>2024.03 – 2024.10</time>
+        </header>
+        <p class="job-role">角色 · 技术栈：TypeScript / React / Node.js</p>
+        <ul class="bullets">
+          <li>项目要解决的问题是什么，你负责的部分是什么。</li>
+          <li>关键难点与你的解决思路，给出可验证的结果。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="block">
+      <h2 class="title">教育经历</h2>
+      <article class="job">
+        <header>
+          <h3>学校名称</h3>
+          <time>2016.09 – 2020.06</time>
+        </header>
+        <p class="job-role">专业名称 · 学历（本科 / 硕士）</p>
+      </article>
+    </section>
+
+    <section class="block">
+      <h2 class="title">证书与荣誉</h2>
+      <ul class="bullets">
+        <li>证书 / 奖项名称，颁发机构，年份。</li>
+        <li>开源贡献、技术分享、专利等（没有可删除本节）。</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  try {
+    var btn = document.getElementById('printBtn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  } catch (e) {
+    console.warn('初始化失败', e);
+  }
+})();
+</script>
+</body>
+</html>
